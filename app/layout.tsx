@@ -1,4 +1,4 @@
-import { Outfit, Bodoni_Moda } from "next/font/google"
+import { Inter, Cormorant_Garamond } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
@@ -6,14 +6,15 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Metadata } from "next"
 
-const fontSans = Outfit({
+const fontSans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
 })
 
-const fontSerif = Bodoni_Moda({
+const fontSerif = Cormorant_Garamond({
   subsets: ["latin"],
   variable: "--font-serif",
+  weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
 })
 

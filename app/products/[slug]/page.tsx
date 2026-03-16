@@ -39,72 +39,95 @@ export default async function ProductDetailPage({ params }: Props) {
   await incrementProductView(product.id)
 
   return (
-    <div className="container mx-auto px-4 py-20">
-      <ScrollAnimation>
-        <Link href="/products" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-12 transition-colors">
-          <ArrowLeft className="mr-2 w-4 h-4" /> Back to Products
-        </Link>
-      </ScrollAnimation>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-        <ScrollAnimation className="relative aspect-video rounded-3xl overflow-hidden border border-white/10 bg-muted">
-           {product.image ? (
-             <img src={product.image} alt={product.title} className="w-full h-full object-cover" />
-           ) : (
-             <div className="w-full h-full flex items-center justify-center text-muted-foreground/20">
-                <span className="text-9xl font-bold tracking-tighter">PREMIUM</span>
-             </div>
-           )}
+    <div className="bg-[#f2e9e1] dark:bg-background min-h-screen text-slate-900 dark:text-slate-100">
+      <div className="container mx-auto px-6 lg:px-20 py-40">
+        <ScrollAnimation className="mb-20">
+          <Link href="/products" className="text-[10px] uppercase font-bold tracking-[0.4em] opacity-40 hover:opacity-100 transition-opacity inline-flex items-center gap-2 group">
+            <ArrowLeft className="w-3 h-3 group-hover:-translate-x-1 transition-transform" /> 
+            Back to Collection
+          </Link>
         </ScrollAnimation>
 
-        <div>
-          <ScrollAnimation>
-            <div className="flex items-center gap-4 mb-6">
-              <span className="text-xs font-mono uppercase tracking-widest text-blue-500 bg-blue-500/10 px-3 py-1 rounded-full">New Release</span>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Eye className="w-4 h-4" />
-                <span>{product.viewCount + 1}+ Views</span>
-              </div>
-            </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-8 leading-tight">{product.title}</h1>
-            <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
-              {product.description}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 mb-12">
-              <LikeButton id={product.id} initialLikes={product.likes} type="product" />
-              <Button variant="outline" size="sm" className="rounded-full gap-2">
-                 <Share2 className="w-4 h-4" /> Share
-              </Button>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {product.demoUrl && (
-                <Button size="lg" className="rounded-full gap-2" asChild>
-                  <a href={product.demoUrl} target="_blank" rel="noopener noreferrer">
-                    Live Demo <ExternalLink className="w-4 h-4" />
-                  </a>
-                </Button>
-              )}
-              <Button size="lg" variant="outline" className="rounded-full" asChild>
-                 <Link href="/contact">Inquire Now</Link>
-              </Button>
-            </div>
-          </ScrollAnimation>
-        </div>
-      </div>
-
-      <div className="mt-20">
-         <ScrollAnimation>
-            <h2 className="text-3xl font-bold mb-8">Details & Features</h2>
-            <div className="prose prose-invert max-w-none bg-muted/20 p-8 md:p-12 rounded-3xl border border-white/5">
-               {product.details ? (
-                 <div dangerouslySetInnerHTML={{ __html: product.details }} />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 lg:gap-32 items-start">
+          {/* Visual Side */}
+          <div className="lg:col-span-7">
+            <ScrollAnimation className="relative aspect-[4/5] lg:aspect-square overflow-hidden bg-slate-200 dark:bg-slate-800 border-r border-b border-black/5">
+               {product.image ? (
+                 <img src={product.image} alt={product.title} className="w-full h-full object-cover grayscale brightness-90 hover:grayscale-0 transition-all duration-1000" />
                ) : (
-                 <p className="text-muted-foreground italic">Detailed specifications for {product.title} are being compiled. Contact our sales team for full documentation.</p>
+                 <div className="w-full h-full flex items-center justify-center text-slate-900/10 dark:text-slate-100/10">
+                    <span className="text-9xl font-serif italic tracking-tighter">Iconic</span>
+                 </div>
                )}
-            </div>
-         </ScrollAnimation>
+               <div className="absolute inset-0 bg-black/5" />
+            </ScrollAnimation>
+          </div>
+
+          {/* Info Side */}
+          <div className="lg:col-span-5 sticky top-40">
+            <ScrollAnimation>
+              <div className="flex items-center gap-4 mb-10">
+                <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-blue-500">Quarter 04 / 2026</span>
+                <div className="w-8 h-px bg-slate-900/10 dark:bg-slate-100/10" />
+                <div className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-widest opacity-40">
+                  <Eye className="w-3 h-3" />
+                  <span>{product.viewCount + 1}+ Views</span>
+                </div>
+              </div>
+              
+              <h1 className="text-5xl lg:text-9xl font-serif font-medium italic tracking-tighter mb-12 leading-[0.9] text-slate-900 dark:text-slate-100">
+                {product.title}
+              </h1>
+              
+              <p className="text-xl lg:text-2xl font-light font-sans text-slate-600 dark:text-slate-400 mb-16 leading-relaxed max-w-md">
+                {product.description}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-6 mb-20">
+                <LikeButton id={product.id} initialLikes={product.likes} type="product" />
+                <Button variant="ghost" className="rounded-none border-b border-black/10 dark:border-white/10 h-10 px-0 gap-2 hover:bg-transparent hover:border-black dark:hover:border-white transition-all">
+                   <Share2 className="w-3 h-3" /> <span className="text-[10px] uppercase font-bold tracking-widest">Share Case Study</span>
+                </Button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {product.demoUrl && (
+                  <Button size="lg" className="bg-slate-900 dark:bg-white text-white dark:text-black rounded-none h-20 px-10 text-[10px] uppercase font-bold tracking-[0.4em]" asChild>
+                    <a href={product.demoUrl} target="_blank" rel="noopener noreferrer">
+                      Launch Experience <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </Button>
+                )}
+                <Button size="lg" variant="outline" className="rounded-none border-black/10 dark:border-white/10 h-20 px-10 text-[10px] uppercase font-bold tracking-[0.4em] hover:bg-slate-900 dark:hover:bg-white hover:text-white dark:hover:text-black" asChild>
+                   <Link href="/contact">Private Inquiry</Link>
+                </Button>
+              </div>
+            </ScrollAnimation>
+          </div>
+        </div>
+
+        {/* Detailed Specs */}
+        <div className="mt-60 pt-40 border-t border-black/5 dark:border-white/5">
+           <div className="grid grid-cols-1 lg:grid-cols-12 gap-20">
+              <div className="lg:col-span-4">
+                  <ScrollAnimation>
+                    <h2 className="text-[10px] uppercase font-bold tracking-[0.4em] opacity-40 mb-8">Technical Narrative</h2>
+                    <h3 className="text-4xl font-serif font-medium italic mb-10 text-slate-800 dark:text-slate-100">Architecturing the future of high-tier infrastructure.</h3>
+                  </ScrollAnimation>
+              </div>
+              <div className="lg:col-span-8">
+                  <ScrollAnimation>
+                    <div className="prose prose-xl dark:prose-invert max-w-none font-light font-sans leading-relaxed text-slate-600 dark:text-slate-400">
+                       {product.details ? (
+                         <div dangerouslySetInnerHTML={{ __html: product.details }} />
+                       ) : (
+                         <p className="italic font-serif">Detailed specifications and architectural diagrams for {product.title} are available upon request for private viewing. Our engineering collective ensures every node is optimized for the most demanding digital environments.</p>
+                       )}
+                    </div>
+                  </ScrollAnimation>
+              </div>
+           </div>
+        </div>
       </div>
     </div>
   )
